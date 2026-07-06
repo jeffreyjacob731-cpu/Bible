@@ -22,13 +22,13 @@
   --line:#ddd0ac;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;height:100%;background:var(--ink);}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   color:var(--text);
   display:flex;flex-direction:column;
-  height:100dvh; /* fallback until JS sets an exact pixel height below */
-  overflow:hidden;
+  position:fixed;
+  inset:0;
   padding-top:env(safe-area-inset-top);
 }
 .serif{font-family:Georgia,"Times New Roman",serif;}
@@ -531,20 +531,6 @@ function openSettings(){
   backdrop.remove = function(){ origRemove(); render(); };
   backdrop.querySelector('#sheetClose').onclick = function(){ backdrop.remove(); };
 }
-
-// ---------- exact viewport height (fixes iOS standalone-mode bottom gap) ----------
-// iOS sometimes reserves space in 100vh/100dvh as if Safari's chrome could still
-// appear, even in a fullscreen home-screen app. Measuring the real pixel height
-// in JS and applying it directly avoids that reserved gap.
-function setAppHeight(){
-  var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-  document.documentElement.style.height = h + 'px';
-  document.body.style.height = h + 'px';
-}
-setAppHeight();
-window.addEventListener('resize', setAppHeight);
-window.addEventListener('orientationchange', function(){ setTimeout(setAppHeight, 60); });
-if(window.visualViewport){ window.visualViewport.addEventListener('resize', setAppHeight); }
 
 // ---------- offline-first support ----------
 // Registers a service worker so the app opens instantly from the on-device cache
