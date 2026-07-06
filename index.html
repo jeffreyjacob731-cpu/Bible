@@ -106,10 +106,11 @@ body{
 
 /* portrait phones: stack English above Latin per verse rather than squeeze two columns */
 @media (max-width:480px){
-  .vtext-wrap{flex-direction:column;gap:2px;}
-  .col-labels{display:none;}
-  .vtext{font-size:15px;}
-  .vtext.latin{margin-top:1px;padding-top:2px;border-top:1px dotted var(--line);}
+  .vtext{font-size:13px;line-height:1.42;}
+  .vnum{width:18px;}
+  .verse{gap:6px;}
+  .vtext-wrap{gap:8px;}
+  .col-labels{font-size:9px;letter-spacing:.2px;padding-left:24px;}
 }
 
 /* ---- bible browser lists ---- */
